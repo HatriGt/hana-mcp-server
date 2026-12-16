@@ -6,7 +6,9 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
-_No changes yet._
+### Fixed
+
+- A JSON-RPC notification (a message without an `id`) no longer gets a response. An unknown notification such as `notifications/roots/list_changed` or `notifications/cancelled` used to get a `-32601 Method not found` error, which strict clients treat as a protocol violation and close the stdio transport ([#22](https://github.com/HatriGt/hana-mcp-server/issues/22)). Over HTTP, a notification now gets `202 Accepted`.
 
 ## [0.3.4] — 2026-07-18
 
