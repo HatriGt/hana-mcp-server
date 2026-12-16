@@ -14,6 +14,22 @@ class MCPHandler {
    * Handle MCP request
    */
   static async handleRequest(request) {
+    const response = await this.dispatch(request);
+    // JSON-RPC 2.0: a notification (a message without an id) gets no response, not even an error.
+    return this.isNotification(request) ? null : response;
+  }
+
+  /**
+   * True for a JSON-RPC notification: a message without an "id" member.
+   */
+  static isNotification(request) {
+    return !Object.prototype.hasOwnProperty.call(request, 'id');
+  }
+
+  /**
+   * Route a request to its handler
+   */
+  static async dispatch(request) {
     const { id, method, params } = request;
     
     logger.method(method);
